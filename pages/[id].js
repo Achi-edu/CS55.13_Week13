@@ -1,39 +1,54 @@
-import Layout from '../components/layout'; // page layout wrapper
-import { getAllIds, getData } from '../lib/data'; // WordPress REST data via got
-import Head from 'next/head'; // component for setting document head tags
-import Date from '../components/date'; // formats the date string
-import utilStyles from '../styles/utils.module.scss'; // CSS module with scoped utility class names
+import Layout from '../components/layout';
+import { getAllIds, getData } from '../lib/data';
+import Head from 'next/head';
+import utilStyles from '../styles/utils.module.scss';
 
-export async function getStaticProps({ params }) { // Build-time data hook
-    const postData = await getData(params.id); // Load one post from custom WP endpoint
-    return { // return the post to the page component as props
-        props: { // Props object Next.js passes into Post
-            postData, // Single post object (id, title, date, contentHtml)
-        }, // End props
-    }; // End return value of getStaticProps
-} // End getStaticProps
+export async function getStaticProps({ params }) {
+  const postData = await getData(params.id);
+  return {
+    props: {
+      postData,
+    },
+  };
+}
 
-export async function getStaticPaths() { // Tell which dynamic [id] paths to pre-render
-    const paths = await getAllIds(); // Build entries from WP REST ids
-    return { // return for static generation
-        paths, // Array of paths
-        fallback: false, // Any unknown id returns 404
-    }; // End return of getStaticPaths
-} // End getStaticPaths
+export async function getStaticPaths() {
+  const paths = await getAllIds();
+  return {
+    paths,
+    fallback: false,
+  };
+}
 
-export default function Post({ postData }) { // Dynamic post page
-    return ( // Render the post UI
-        <Layout>
-            <Head>
-                <title>{postData.title}</title>
-            </Head>
-            <article>
-                <h2 className={utilStyles.headingXl}>{postData.title}</h2>
-                <div className={utilStyles.lightText}>
-                    <Date dateString={postData.date} />
-                </div>
-                <div dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
-            </article>
-        </Layout>
-    ); // End return of Post
-} // End Post component
+export default function Post({ postData }) {
+  return (
+    <Layout>
+      <Head>
+        <title>{postData.title}</title>
+      </Head>
+      <article>
+        <h2 className={utilStyles.headingXl}>{postData.title}</h2>
+        {postData.logo ? (
+          <p>
+            <img
+              src={postData.logo}
+              alt={`${postData.title} logo`}
+              style={{ maxWidth: '160px', height: 'auto' }}
+            />
+          </p>
+        ) : null}
+        <p className={utilStyles.lightText}>
+          {postData.version} · {postData.language} · {postData.license}
+        </p>
+        <p>{postData.description}</p>
+        {postData.homepage_url ? (
+          <p>
+            <a href={postData.homepage_url} target="_blank" rel="noreferrer">
+              {postData.homepage_url}
+            </a>
+          </p>
+        ) : null}
+      </article>
+    </Layout>
+  );
+}
