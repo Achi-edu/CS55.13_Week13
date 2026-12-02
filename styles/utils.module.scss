@@ -56,6 +56,62 @@
     }
 }
 
+.appRow {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.appThumb {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: #fff;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+.appRowText {
+    min-width: 0;
+}
+
+.detailHeader {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.detailLogo {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: #fff;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.metaList {
+    margin: 0 0 1.25rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 1rem;
+    font-size: 1rem;
+}
+
+.metaList dt {
+    margin: 0;
+    font-weight: 600;
+    color: #092f59;
+}
+
+.metaList dd {
+    margin: 0;
+}
+
 .lightText {
     color: #666;
 }

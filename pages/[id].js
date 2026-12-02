@@ -27,27 +27,39 @@ export default function Post({ postData }) {
         <title>{postData.title}</title>
       </Head>
       <article>
-        <h2 className={utilStyles.headingXl}>{postData.title}</h2>
-        {postData.logo ? (
-          <p>
+        <div className={utilStyles.detailHeader}>
+          {postData.logo ? (
             <img
+              className={utilStyles.detailLogo}
               src={postData.logo}
               alt={`${postData.title} logo`}
-              style={{ maxWidth: '160px', height: 'auto' }}
+              width={96}
+              height={96}
             />
-          </p>
-        ) : null}
-        <p className={utilStyles.lightText}>
-          {postData.version} · {postData.language} · {postData.license}
-        </p>
+          ) : null}
+          <h2 className={utilStyles.headingXl}>{postData.title}</h2>
+        </div>
+
+        <dl className={utilStyles.metaList}>
+          <dt>Version</dt>
+          <dd>{postData.version}</dd>
+          <dt>Language</dt>
+          <dd>{postData.language}</dd>
+          <dt>License</dt>
+          <dd>{postData.license}</dd>
+          {postData.homepage_url ? (
+            <>
+              <dt>Homepage</dt>
+              <dd>
+                <a href={postData.homepage_url} target="_blank" rel="noreferrer">
+                  {postData.homepage_url}
+                </a>
+              </dd>
+            </>
+          ) : null}
+        </dl>
+
         <p>{postData.description}</p>
-        {postData.homepage_url ? (
-          <p>
-            <a href={postData.homepage_url} target="_blank" rel="noreferrer">
-              {postData.homepage_url}
-            </a>
-          </p>
-        ) : null}
       </article>
     </Layout>
   );

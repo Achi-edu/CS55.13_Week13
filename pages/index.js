@@ -29,13 +29,26 @@ export default function Home({ allPostsData }) {
       <section className={`${utilStyles.headingMd} ${utilStyles.padding1px}`}>
         <h2 className={utilStyles.headingLg}>FOSS Apps</h2>
         <ul className={utilStyles.list}>
-          {allPostsData.map(({ id, title, version, language, license }) => (
+          {allPostsData.map(({ id, title, version, language, license, logo }) => (
             <li className={utilStyles.listItem} key={id}>
-              <Link href={`/${id}`}>{title}</Link>
-              <br />
-              <small className={utilStyles.lightText}>
-                {version} · {language} · {license}
-              </small>
+              <div className={utilStyles.appRow}>
+                {logo ? (
+                  <img
+                    className={utilStyles.appThumb}
+                    src={logo}
+                    alt=""
+                    width={40}
+                    height={40}
+                  />
+                ) : null}
+                <div className={utilStyles.appRowText}>
+                  <Link href={`/${id}`}>{title}</Link>
+                  <br />
+                  <small className={utilStyles.lightText}>
+                    {version} · {language} · {license}
+                  </small>
+                </div>
+              </div>
             </li>
           ))}
         </ul>
